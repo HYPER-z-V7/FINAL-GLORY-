@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RIHAN GLORY — Sign In</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,sans-serif}
+html,body{min-height:100%;background:#0a0a0a;color:#eee}
+body{
+    background:
+        radial-gradient(ellipse 80% 60% at 20% 0%, rgba(255,184,77,.10), transparent 55%),
+        radial-gradient(ellipse 70% 50% at 80% 100%, rgba(124,255,74,.06), transparent 55%),
+        #050505;
+    min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.card{
+    width:100%;max-width:400px;padding:36px 30px;border-radius:18px;
+    background:linear-gradient(180deg,#141414,#0b0b0b);
+    border:1px solid #1f1f1f;
+    box-shadow:0 30px 80px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.02);
+}
+.logo-row{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.logo-box{
+    width:52px;height:52px;border-radius:14px;
+    background:linear-gradient(135deg,#ffb84d,#ff8c00);
+    display:flex;align-items:center;justify-content:center;
+    font-size:24px;color:#000;box-shadow:0 0 30px rgba(255,184,77,.4);
+}
+.brand-name{font-family:Orbitron,sans-serif;font-size:20px;font-weight:900;letter-spacing:2px;color:#fff}
+.brand-sub{color:#666;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-top:3px}
+.tabs{display:flex;gap:6px;padding:4px;border-radius:12px;background:#0a0a0a;border:1px solid #1a1a1a;margin-bottom:20px}
+.tab{flex:1;padding:11px;border:0;background:transparent;color:#666;font-size:12px;font-weight:800;letter-spacing:1.5px;border-radius:9px;cursor:pointer;text-transform:uppercase;transition:.2s}
+.tab.active{color:#000;background:linear-gradient(90deg,#ffb84d,#ff8c00);box-shadow:0 4px 20px rgba(255,184,77,.3)}
+.field{position:relative;margin-bottom:12px}
+.field i{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#444;font-size:14px}
+.field input{width:100%;padding:14px 16px 14px 42px;border-radius:11px;border:1px solid #1f1f1f;background:#0f0f0f;color:#fff;font-size:14px;outline:none;transition:.2s}
+.field input:focus{border-color:#ffb84d;box-shadow:0 0 0 3px rgba(255,184,77,.1)}
+.btn{width:100%;margin-top:6px;padding:15px;border:0;border-radius:11px;cursor:pointer;font-size:13px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:#000;background:linear-gradient(90deg,#ffb84d,#ff8c00);box-shadow:0 10px 30px rgba(255,184,77,.25);transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(255,184,77,.4)}
+.err{min-height:16px;text-align:center;margin-top:10px;color:#ff4d4d;font-size:12px;font-weight:700}
+.foot{margin-top:22px;padding-top:16px;border-top:1px solid #1a1a1a;text-align:center;color:#444;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:600}
+#confirm-field{display:none}
+/* Smoky black and warm bone sign-in */
+:root{--smoke:#11120d;--olive:#565449;--bone:#d8cfbc;--floral:#fffbf4}
+html,body{background:radial-gradient(ellipse at 12% 8%,rgba(86,84,73,.5),transparent 43%),radial-gradient(ellipse at 92% 92%,rgba(123,130,100,.18),transparent 38%),linear-gradient(145deg,#11120d,#24241e 55%,#171811);color:var(--floral)}
+.card{max-width:430px;padding:38px 34px;border-radius:24px;background:linear-gradient(145deg,rgba(86,84,73,.58),rgba(24,25,19,.9));border:1px solid rgba(216,207,188,.22);box-shadow:0 32px 90px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(22px);animation:loginIn .6s cubic-bezier(.2,.8,.2,1) both}
+.logo-box{background:linear-gradient(135deg,#a0a58a,#d8cfbc);color:#171811;box-shadow:0 10px 30px rgba(160,165,138,.24)}.brand-name{color:#fffbf4}.brand-sub{color:#c2beaf}
+.tabs{background:rgba(17,18,13,.52);border-color:rgba(216,207,188,.17)}.tab{color:#b8b5a9}.tab.active{color:#171811;background:linear-gradient(110deg,#a0a58a,#d8cfbc);box-shadow:0 5px 18px rgba(160,165,138,.2)}
+.field i{color:#aaa797}.field input{background:rgba(17,18,13,.62);border-color:rgba(216,207,188,.2);color:#fffbf4}.field input::placeholder{color:#8e8d82}.field input:focus{border-color:#a0a58a;box-shadow:0 0 0 3px rgba(160,165,138,.13)}
+.btn{color:#171811;background:linear-gradient(110deg,#a0a58a,#d8cfbc);box-shadow:0 10px 28px rgba(160,165,138,.19)}.btn:hover{box-shadow:0 14px 36px rgba(160,165,138,.28)}.foot{border-color:rgba(216,207,188,.16);color:#a9a697}
+@keyframes loginIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@media(max-width:480px){.card{padding:30px 23px;border-radius:21px}}
+/* Shared espresso / olive / emerald / violet palette */
+:root{--olive:#9b8045;--gold:#c9bd7b;--gold-light:#e3d89b;--emerald:#54dda0;--violet:#a887ff;--espresso:#120f0a}
+html,body{background:radial-gradient(ellipse at 13% 5%,rgba(164,143,77,.2),transparent 42%),radial-gradient(ellipse at 87% 90%,rgba(109,70,184,.11),transparent 36%),linear-gradient(145deg,#100d08,#1c160e 55%,#100d08);color:#f3eddc}
+.card{background:linear-gradient(145deg,rgba(48,37,23,.84),rgba(20,16,11,.95));border-color:rgba(229,214,166,.18);box-shadow:0 32px 90px rgba(0,0,0,.52),inset 0 1px rgba(255,248,221,.07);backdrop-filter:blur(24px)}.logo-box{background:linear-gradient(140deg,#49351b,#9b8045 62%,#c9bd7b);color:#fff4d0;box-shadow:0 10px 30px rgba(189,158,82,.2)}.brand-name{color:#f3eddc}.brand-sub{color:#b9ad8c}
+.tabs{background:rgba(12,9,6,.58);border-color:rgba(229,214,166,.15)}.tab{color:#a99d7d}.tab.active{color:#21180d;background:linear-gradient(110deg,#b09a59,#d3c580);box-shadow:0 5px 18px rgba(187,154,76,.2)}.field i{color:#b9ad8c}.field input{background:rgba(12,9,6,.72);border-color:rgba(229,214,166,.16);color:#f3eddc}.field input:focus{border-color:#c9bd7b;box-shadow:0 0 0 3px rgba(201,189,123,.12)}.btn{background:linear-gradient(110deg,#80653b,#b09a59 56%,#d3c580);color:#21180d;box-shadow:0 10px 28px rgba(187,154,76,.18)}.btn:hover{box-shadow:0 14px 36px rgba(187,154,76,.28)}.foot{border-color:rgba(229,214,166,.14);color:#a99d7d}.err{color:#e4a293}
+.logo-box{overflow:hidden;background:#080706}.logo-box img{display:block;width:100%;height:100%;object-fit:contain;padding:1px;background:#080706}
+:root{--legacy-cyan:#4bd8d0;--legacy-blue:#71aaff;--accent-violet:#a887ff}
+html,body{background:radial-gradient(ellipse at 84% 13%,rgba(61,134,219,.12),transparent 32%),radial-gradient(ellipse at 9% 86%,rgba(52,192,181,.08),transparent 30%),radial-gradient(ellipse at 87% 90%,rgba(109,70,184,.11),transparent 36%),radial-gradient(ellipse at 13% 5%,rgba(164,143,77,.2),transparent 42%),linear-gradient(145deg,#100d08,#1c160e 55%,#100d08)}
+.card{border-color:rgba(229,214,166,.18);box-shadow:0 32px 90px rgba(0,0,0,.52),inset 0 1px rgba(255,248,221,.07),0 0 36px rgba(75,216,208,.035)}.logo-box{overflow:hidden;background:#080706}.logo-box img{display:block;width:100%;height:100%;object-fit:contain;padding:1px;background:#080706}
+.tab.active{background:linear-gradient(105deg,#80653b,#b09a59 38%,#c9bd7b 64%,#4dbaa9 100%)}.btn{background:linear-gradient(105deg,#80653b 0%,#b09a59 32%,#c9bd7b 58%,#4dbaa9 82%,#71aaff 100%);box-shadow:0 10px 28px rgba(187,154,76,.18),0 0 24px rgba(75,216,208,.07)}.field input:focus{border-color:#4bd8d0;box-shadow:0 0 0 3px rgba(75,216,208,.12)}.logo-box{box-shadow:0 10px 30px rgba(189,158,82,.2),0 0 22px rgba(168,135,255,.09)}.foot{border-color:rgba(75,216,208,.14)}
+:root{--bg:#11120d;--panel:#24241e;--olive:#565449;--bone:#d8cfbc;--floral:#fffbf4;--line:rgba(216,207,188,.2)}
+html,body{background:radial-gradient(ellipse at 14% 6%,rgba(86,84,73,.34),transparent 42%),radial-gradient(ellipse at 90% 90%,rgba(216,207,188,.08),transparent 34%),linear-gradient(145deg,#11120d,#1b1c16 56%,#11120d);color:#fffbf4}
+.card{background:linear-gradient(145deg,rgba(86,84,73,.38),rgba(25,26,20,.96));border-color:rgba(216,207,188,.2);box-shadow:0 32px 90px rgba(0,0,0,.52),inset 0 1px rgba(255,251,244,.06)}.logo-box{background:#11120d;box-shadow:0 10px 30px rgba(216,207,188,.13)}.logo-box img{object-fit:cover;object-position:center 48%;padding:0;transform:scale(1.06)}.brand-name{color:#fffbf4}.brand-sub,.foot{color:#c4c0b3}.tabs{background:rgba(17,18,13,.65);border-color:rgba(216,207,188,.18)}.tab{color:#aaa99f}.tab.active{color:#11120d;background:linear-gradient(135deg,#d8cfbc,#fffbf4);box-shadow:0 5px 18px rgba(216,207,188,.17)}.field i{color:#c4c0b3}.field input{background:rgba(17,18,13,.82);border-color:rgba(216,207,188,.2);color:#fffbf4}.field input:focus{border-color:#d8cfbc;box-shadow:0 0 0 3px rgba(216,207,188,.12)}.btn{background:linear-gradient(135deg,#d8cfbc,#fffbf4);color:#11120d;box-shadow:0 10px 28px rgba(216,207,188,.18)}.btn:hover{box-shadow:0 14px 36px rgba(216,207,188,.25)}.foot{border-color:rgba(216,207,188,.16)}
+/* Unified smoky glass button finish */
+button, input[type="button"], input[type="submit"] {
+  background: linear-gradient(135deg, rgba(216,207,188,.13), rgba(86,84,73,.34)) !important;
+  color: #fffbf4;
+  border: 1px solid rgba(255,251,244,.22) !important;
+  box-shadow: inset 0 1px 0 rgba(255,251,244,.12), 0 8px 22px rgba(0,0,0,.18);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition: transform .22s ease, background .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+button:hover:not(:disabled), input[type="button"]:hover, input[type="submit"]:hover {
+  background: linear-gradient(135deg, rgba(255,251,244,.2), rgba(216,207,188,.16)) !important;
+  border-color: rgba(255,251,244,.43) !important;
+  box-shadow: inset 0 1px 0 rgba(255,251,244,.2), 0 10px 28px rgba(216,207,188,.12);
+  transform: translateY(-1px);
+}
+button:active:not(:disabled), input[type="button"]:active, input[type="submit"]:active { transform: translateY(0) scale(.98); }
+button:disabled { opacity: .55; cursor: not-allowed; }
+.btn-gold, .lg-btn, .launch-btn, .btn-restart, .notice-btn, .btn.primary {
+  background: linear-gradient(135deg, rgba(255,251,244,.9), rgba(216,207,188,.72)) !important;
+  color: #171811 !important;
+  border-color: rgba(255,251,244,.72) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.72), 0 9px 26px rgba(216,207,188,.17);
+}
+.btn-violet, .btn-stop, .btn-squad, .nav-btn, .tab, .copy, .copy-small, .password-toggle, .btn-act, .btn-details, .btn-delete, .btn-danger, .btn.danger {
+  background: linear-gradient(135deg, rgba(86,84,73,.46), rgba(17,18,13,.62)) !important;
+  color: #fffbf4;
+}
+.btn-delete, .btn-danger, .btn.danger { border-color: rgba(187,129,116,.38) !important; color: #e8b2a5; }
+/* Clear, high-contrast login controls */
+.tabs{gap:8px;padding:5px;background:rgba(12,12,10,.9);border:1px solid rgba(216,207,188,.3);box-shadow:inset 0 1px 5px rgba(0,0,0,.5)}
+.tabs .tab{min-height:42px;border-radius:9px!important;background:rgba(86,84,73,.24)!important;border:1px solid rgba(216,207,188,.32)!important;color:#e7e1d5!important;box-shadow:none!important;letter-spacing:1.2px;font-size:11px}
+.tabs .tab:hover{background:rgba(216,207,188,.14)!important;border-color:rgba(255,251,244,.55)!important;color:#fffbf4!important;transform:translateY(-1px)}
+.tabs .tab.active{background:linear-gradient(135deg,#fffbf4,#d8cfbc)!important;border-color:#fffbf4!important;color:#171811!important;box-shadow:0 4px 16px rgba(216,207,188,.24),inset 0 1px rgba(255,255,255,.8)!important}
+form .btn#submit-btn{min-height:50px;margin-top:12px;border:1px solid rgba(255,251,244,.86)!important;border-radius:12px;background:linear-gradient(135deg,#fffbf4 0%,#d8cfbc 58%,#c3b99f 100%)!important;color:#171811!important;font-size:13px;font-weight:900;letter-spacing:1.5px;box-shadow:0 10px 26px rgba(216,207,188,.2),inset 0 1px rgba(255,255,255,.9)!important}
+form .btn#submit-btn:hover{background:linear-gradient(135deg,#fff 0%,#e6dfd0 58%,#d8cfbc 100%)!important;box-shadow:0 13px 32px rgba(216,207,188,.3),inset 0 1px rgba(255,255,255,.95)!important;transform:translateY(-2px)}
+form .btn#submit-btn i{margin-right:7px}
+/* Brighter, lively smoky-olive login theme */
+body{background:radial-gradient(ellipse at 18% 10%,rgba(154,150,131,.34),transparent 42%),radial-gradient(ellipse at 84% 82%,rgba(216,207,188,.16),transparent 35%),radial-gradient(ellipse at 68% 8%,rgba(192,198,166,.12),transparent 28%),linear-gradient(145deg,#171811,#292a22 52%,#171811);background-size:150% 150%;animation:loginGlow 18s ease-in-out infinite alternate}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,rgba(216,207,188,.08),transparent 55%);animation:loginHalo 8s ease-in-out infinite alternate}
+.card{background:linear-gradient(145deg,rgba(86,84,73,.67),rgba(32,33,26,.94));border-color:rgba(255,251,244,.3);box-shadow:0 32px 90px rgba(0,0,0,.42),inset 0 1px rgba(255,251,244,.13),0 0 42px rgba(216,207,188,.07)}
+.logo-box{border:1px solid rgba(255,251,244,.42);box-shadow:0 0 25px rgba(216,207,188,.2)}
+.field input{background:rgba(17,18,13,.74);border-color:rgba(216,207,188,.32)}.field input:focus{border-color:#fffbf4;box-shadow:0 0 0 3px rgba(216,207,188,.2),0 0 18px rgba(216,207,188,.1)}
+.foot{color:#d8cfbc;border-color:rgba(255,251,244,.2)}
+@keyframes loginGlow{from{background-position:0% 0%}to{background-position:100% 100%}}@keyframes loginHalo{from{opacity:.45;transform:scale(.96)}to{opacity:1;transform:scale(1.04)}}
+/* Smoky-black card surfaces */
+.card{background:linear-gradient(145deg,#24241e 0%,#171811 54%,#11120d 100%)!important;border-color:rgba(216,207,188,.3);box-shadow:0 32px 90px rgba(0,0,0,.58),inset 0 1px rgba(255,251,244,.11),0 0 34px rgba(216,207,188,.045)}
+/* Mobile login layout */
+@media(max-width:600px){
+  body{min-height:100svh;padding: max(18px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom))}
+  .card{width:min(100%,430px);padding:clamp(24px,7vw,32px) clamp(18px,6vw,26px);border-radius:22px}
+  .logo-row{gap:11px;margin-bottom:22px}.logo-box{width:48px;height:48px;flex:0 0 48px;border-radius:14px}
+  .brand-name{font-size:clamp(17px,5vw,20px);letter-spacing:1.2px}.brand-sub{font-size:9px;letter-spacing:1.4px}
+  .tabs{gap:7px;margin-bottom:18px}.tabs .tab{min-height:46px;padding:10px 8px;font-size:11px}
+  .field{margin-bottom:11px}.field input{min-height:48px;font-size:16px}
+  form .btn#submit-btn{min-height:52px;margin-top:10px}
+  .foot{margin-top:19px;padding-top:14px;font-size:9px;letter-spacing:1.15px}
+}
+
+/* RIHAN V3 visual upgrade */
+:root{--rihan-gold:#f3c96b;--rihan-line:rgba(243,201,107,.22)}
+html{scroll-behavior:smooth}
+body{background-color:#080907}
+.card,.login-card,.topbar,.stat-box,.admin-nav,.dialog,.row,.card-body{
+  transition:border-color .22s ease,box-shadow .22s ease,transform .22s ease;
+}
+.card:hover,.stat-box:hover{border-color:rgba(243,201,107,.34)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{
+  outline:2px solid var(--rihan-gold);outline-offset:3px
+}
+::selection{background:rgba(243,201,107,.35);color:#fff}
+@media(min-width:900px){
+  .card:hover,.login-card:hover{box-shadow:0 24px 65px rgba(0,0,0,.46),0 0 28px rgba(243,201,107,.055)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+
+/* Portrait atmosphere layer */
+body{position:relative;isolation:isolate}
+body:after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(7,8,6,.98) 0%,rgba(7,8,6,.91) 58%,rgba(7,8,6,.78) 100%),
+    url("/assets/rihan-portrait.webp") right 12% center/auto 92% no-repeat;
+  opacity:.22;
+}
+@media(max-width:700px){body:after{background-position:center;background-size:auto 70%;opacity:.12}}
+
+</style>
+<style>
+/* ===== RIHAN GLORY V4 // GOD MODE VISUAL LAYER (presentation-only) ===== */
+:root{
+ --v4-gold:#f5c76a;--v4-gold2:#ff9f1c;--v4-ink:#080807;
+ --v4-glow:rgba(245,199,106,.22);--v4-border:rgba(245,199,106,.24);
+}
+html{scroll-behavior:smooth}
+body{background-image:radial-gradient(ellipse at 8% 0%,rgba(245,199,106,.105),transparent 36%),radial-gradient(ellipse at 92% 12%,rgba(255,159,28,.07),transparent 30%),var(--bg, #080807)!important}
+::selection{background:rgba(245,199,106,.35);color:#fff}
+:where(button,.btn,a,[role="button"],input,select,textarea){transition: border-color .22s ease,box-shadow .22s ease,transform .22s ease,filter .22s ease}
+:where(button,.btn,[role="button"]):hover{filter:brightness(1.12)}
+:where(input,select,textarea):focus{outline:none!important;border-color:var(--v4-gold)!important;box-shadow:0 0 0 3px rgba(245,199,106,.13),0 0 22px rgba(245,199,106,.08)!important}
+:where(.card,.panel,.stat-card,.section,.box,.login-card,.shell,.wrap){scroll-margin-top:90px}
+.v4-scanline{position:fixed;inset:0;pointer-events:none;z-index:9990;opacity:.11;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.018) 4px);mix-blend-mode:screen}
+.v4-hud{position:fixed;right:14px;bottom:14px;z-index:9988;display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--v4-border);border-radius:999px;background:rgba(8,8,7,.88);backdrop-filter:blur(16px);box-shadow:0 8px 35px #0009,0 0 22px var(--v4-glow);font:800 9px/1.2 'JetBrains Mono',monospace;color:#f8e8c5;letter-spacing:1px}
+.v4-hud .v4-dot{width:7px;height:7px;border-radius:50%;background:#50e3a4;box-shadow:0 0 10px #50e3a4;animation:v4pulse 1.7s infinite}
+.v4-hud button{border:0;background:transparent;color:var(--v4-gold);font-size:13px;padding:2px 4px;cursor:pointer}
+.v4-hud button:hover{transform:scale(1.15)}
+.v4-toast{position:fixed;left:50%;bottom:72px;z-index:9999;transform:translate(-50%,18px);opacity:0;pointer-events:none;padding:10px 15px;border:1px solid var(--v4-border);border-radius:12px;background:#11100df2;color:#f9e7bf;font:700 11px 'Inter',sans-serif;box-shadow:0 12px 40px #000b;transition:.25s}
+.v4-toast.show{opacity:1;transform:translate(-50%,0)}
+.v4-memory{position:fixed;right:14px;bottom:58px;z-index:9989;width:min(310px,calc(100vw - 28px));padding:15px;border:1px solid var(--v4-border);border-radius:16px;background:rgba(13,12,9,.97);backdrop-filter:blur(18px);box-shadow:0 18px 55px #000c,0 0 30px var(--v4-glow);color:#f6eddb;display:none}
+.v4-memory.open{display:block;animation:v4rise .2s ease}
+.v4-memory h3{font:900 12px 'Inter',sans-serif;letter-spacing:1.2px;color:var(--v4-gold);margin-bottom:9px}
+.v4-memory p{font:500 11px/1.6 'Inter',sans-serif;color:#b9ad97;margin:4px 0}
+.v4-memory .v4-memory-actions{display:flex;gap:7px;margin-top:12px}
+.v4-memory button{flex:1;border:1px solid var(--v4-border);border-radius:8px;padding:8px;background:#211b10;color:#f5d48e;font-size:10px;font-weight:800;cursor:pointer}
+.v4-memory button:hover{background:#342710}
+.v4-progress{height:2px;position:fixed;top:0;left:0;z-index:10001;background:linear-gradient(90deg,#9b6b20,#ffe4a0,#f59e0b);width:0;box-shadow:0 0 12px #f5c76a}
+@keyframes v4pulse{50%{opacity:.35;transform:scale(.82)}}
+@keyframes v4rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.v4-hud{right:9px;bottom:9px;padding:7px 9px}.v4-memory{right:9px;bottom:50px}.v4-scanline{opacity:.06}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="card">
+    <div class="logo-row">
+        <div class="logo-box"><img src="../assets/guild-emblem.png" alt=""></div>
+        <div>
+            <div class="brand-name">RIHAN GLORY</div>
+            <div class="brand-sub">Bot Control Panel</div>
+        </div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab active" onclick="switchTab('login',this)">Login</button>
+        <button class="tab" onclick="switchTab('register',this)">Sign Up</button>
+    </div>
+
+    <form onsubmit="submitForm(event)">
+        <div class="field"><i class="fa-solid fa-user"></i>
+            <input id="username" type="text" placeholder="Username" autocomplete="off" required>
+        </div>
+        <div class="field"><i class="fa-solid fa-lock"></i>
+            <input id="password" type="password" placeholder="Password" autocomplete="off" required>
+        </div>
+        <div class="field" id="confirm-field"><i class="fa-solid fa-lock"></i>
+            <input id="confirm" type="password" placeholder="Confirm Password" autocomplete="off">
+        </div>
+        <div id="err" class="err"></div>
+        <button class="btn" type="submit" id="submit-btn">
+            <i class="fa-solid fa-right-to-bracket"></i> Sign In
+        </button>
+    </form>
+
+    <div class="foot">RIHAN BR RANK GLORY SYSTEM</div>
+</div>
+
+<script>
+let mode = "login";
+
+function switchTab(m, btn){
+    mode = m;
+    document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("submit-btn").innerHTML = m === "login"
+        ? '<i class="fa-solid fa-right-to-bracket"></i> Sign In'
+        : '<i class="fa-solid fa-user-plus"></i> Create Account';
+    document.getElementById("confirm-field").style.display = m === "register" ? "block" : "none";
+    document.getElementById("err").innerText = "";
+    document.getElementById("confirm").value = "";
+}
+
+async function submitForm(e){
+    e.preventDefault();
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+    const err = document.getElementById("err");
+    err.innerText = "";
+
+    if(mode === "register"){
+        const confirm = document.getElementById("confirm").value;
+        if(password !== confirm){
+            err.innerText = "❌ Password doesn't match!";
+            return;
+        }
+    }
+
+    try{
+        const r = await fetch("/api/auth/" + mode, {
+            method:"POST", headers:{"Content-Type":"application/json"},
+            body: JSON.stringify({username, password})
+        });
+        const d = await r.json();
+        if(d.ok){
+            if(mode === "register"){
+                const r2 = await fetch("/api/auth/login", {
+                    method:"POST", headers:{"Content-Type":"application/json"},
+                    body: JSON.stringify({username, password})
+                });
+                const d2 = await r2.json();
+                if(d2.ok){ location.href = "/dashboard"; return; }
+            } else {
+                location.href = "/dashboard"; return;
+            }
+        }
+        err.innerText = d.error || "Failed";
+    }catch(ex){ err.innerText = "Network error"; }
+}
+</script>
+
+<script>
+/* RIHAN GLORY V4: isolated browser-side quality-of-life + local memory.
+   Does not replace API calls, account data, or server-side storage. */
+(()=>{'use strict';
+ const KEY='rihan_glory_v4_memory_v1';
+ const safeRead=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(_){return {}}};
+ const safeWrite=v=>{try{localStorage.setItem(KEY,JSON.stringify(v));return true}catch(_){return false}};
+ const mem=safeRead(), page=location.pathname;
+ mem.visits=(mem.visits||0)+1; mem.lastSeen=new Date().toISOString();
+ mem.pages=mem.pages||{}; mem.pages[page]=(mem.pages[page]||0)+1;
+ safeWrite(mem);
+ const style=document.createElement('style');style.textContent='';document.head.appendChild(style);
+ const progress=document.createElement('div');progress.className='v4-progress';document.body.appendChild(progress);
+ const scan=document.createElement('div');scan.className='v4-scanline';document.body.appendChild(scan);
+ const hud=document.createElement('div');hud.className='v4-hud';
+ hud.innerHTML='<span class="v4-dot"></span><span>V4 GOD MODE</span><button type="button" aria-label="Memory center" title="Memory center"><i class="fa-solid fa-brain"></i></button>';
+ document.body.appendChild(hud);
+ const toast=document.createElement('div');toast.className='v4-toast';toast.setAttribute('role','status');document.body.appendChild(toast);
+ const panel=document.createElement('section');panel.className='v4-memory';panel.setAttribute('aria-label','Local memory center');
+ panel.innerHTML='<h3><i class="fa-solid fa-brain"></i> MEMORY CORE</h3><p class="v4-m-visits"></p><p class="v4-m-last"></p><p>Saved locally on this browser. Server records and game data are unchanged.</p><div class="v4-memory-actions"><button type="button" data-v4="export">EXPORT MEMORY</button><button type="button" data-v4="clear">CLEAR LOCAL MEMORY</button></div>';
+ document.body.appendChild(panel);
+ const showToast=t=>{toast.textContent=t;toast.classList.add('show');clearTimeout(showToast.t);showToast.t=setTimeout(()=>toast.classList.remove('show'),2200)};
+ const refresh=()=>{const m=safeRead();panel.querySelector('.v4-m-visits').textContent='Page visits tracked: '+(m.visits||0);panel.querySelector('.v4-m-last').textContent='Last session: '+(m.lastSeen?new Date(m.lastSeen).toLocaleString():'This session')};
+ refresh();
+ hud.querySelector('button').addEventListener('click',()=>{panel.classList.toggle('open');refresh()});
+ panel.addEventListener('click',e=>{const action=e.target.closest('[data-v4]')?.dataset.v4;if(action==='export'){const blob=new Blob([JSON.stringify(safeRead(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rihan-glory-v4-memory.json';a.click();URL.revokeObjectURL(a.href);showToast('Memory export prepared')}if(action==='clear'){if(confirm('Clear only this browser\'s RIHAN GLORY V4 local memory? Existing server data will not be touched.')){localStorage.removeItem(KEY);showToast('Local memory cleared');refresh()}}});
+ const onScroll=()=>{const d=document.documentElement;const max=d.scrollHeight-d.clientHeight;progress.style.width=(max>0?(d.scrollTop/max*100):0)+'%'};
+ window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+ // Restore last scroll position per page, then remember it for this browser.
+ const scrollKey='rihan_glory_v4_scroll:'+page;
+ try{const y=Number(sessionStorage.getItem(scrollKey)||0);if(y>120)setTimeout(()=>window.scrollTo(0,y),180)}catch(_){}
+ let scrollTimer;window.addEventListener('scroll',()=>{clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>{try{sessionStorage.setItem(scrollKey,String(window.scrollY))}catch(_){}},250)},{passive:true});
+ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();const first=document.querySelector('input:not([type=hidden]),[type=search]');if(first){first.focus();showToast('Quick focus: search / input')}}if(e.key==='Escape')panel.classList.remove('open')});
+ // Save a small non-sensitive activity marker, never field values or passwords.
+ document.addEventListener('click',e=>{const el=e.target.closest('button,[role=button]');if(!el)return;const label=(el.innerText||el.getAttribute('aria-label')||'action').trim().slice(0,48);const m=safeRead();m.recentActions=(m.recentActions||[]).concat([{label,at:new Date().toISOString(),path:page}]).slice(-20);safeWrite(m)});
+})();
+</script>
+
+
+<script id="rihan-v5-live-core">
+/* RIHAN GLORY V5 — live observability + upgrade center.
+   Read-only polling of existing APIs; no match automation or server rules changed. */
+(()=>{'use strict';
+ if(document.getElementById('r5-live-dock')) return;
+ const css=`
+ #r5-live-dock{position:fixed;right:14px;bottom:14px;z-index:9997;width:min(340px,calc(100vw - 28px));color:#edf6ff;background:rgba(5,13,25,.96);border:1px solid rgba(56,217,197,.38);border-radius:16px;box-shadow:0 18px 55px #0009,0 0 28px #31a9ef22;backdrop-filter:blur(18px);font:12px Inter,system-ui,sans-serif;overflow:hidden}
+ #r5-live-dock *{box-sizing:border-box}
+ #r5-live-dock .r5-head{display:flex;align-items:center;justify-content:space-between;padding:11px 13px;background:linear-gradient(100deg,#0d2737,#101a32);border-bottom:1px solid #24445a}
+ #r5-live-dock .r5-brand{font-weight:900;letter-spacing:1px;font-size:11px}
+ #r5-live-dock .r5-status{display:flex;align-items:center;gap:6px;color:#9eeed9;font-weight:800;font-size:10px}
+ #r5-live-dock .r5-dot{width:7px;height:7px;border-radius:50%;background:#44e0a0;box-shadow:0 0 10px #44e0a0}
+ #r5-live-dock .r5-dot.off{background:#ff647c;box-shadow:0 0 10px #ff647c}
+ #r5-live-dock .r5-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:10px}
+ #r5-live-dock .r5-stat{background:#0d1c2b;border:1px solid #20394e;border-radius:10px;padding:8px 7px;min-width:0}
+ #r5-live-dock .r5-stat small{display:block;color:#8ca7bd;font-size:9px;font-weight:800;letter-spacing:.6px;text-transform:uppercase}
+ #r5-live-dock .r5-stat strong{display:block;margin-top:4px;font:800 17px 'JetBrains Mono',monospace;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #r5-live-dock .r5-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 11px 10px;color:#8ba3b8;font-size:9px}
+ #r5-live-dock .r5-actions{display:flex;gap:6px;padding:0 10px 10px}
+ #r5-live-dock button{border:1px solid #2c5367;background:#10283a;color:#dffaff;border-radius:8px;padding:7px 9px;font-size:10px;font-weight:800;cursor:pointer}
+ #r5-live-dock button:hover{border-color:#38d9c5;background:#12384a}
+ #r5-live-dock .r5-details{display:none;padding:10px 12px;border-top:1px solid #24445a;color:#a9c0d2;line-height:1.6}
+ #r5-live-dock .r5-details.open{display:block}
+ #r5-live-dock .r5-details b{color:#fff}
+ #r5-live-dock .r5-upgrade{margin-top:7px;padding:8px;border-radius:9px;background:#0c1e2c;border:1px solid #24445a}
+ @media(max-width:600px){#r5-live-dock{right:9px;bottom:9px;width:min(310px,calc(100vw - 18px))}#r5-live-dock .r5-grid{gap:5px;padding:8px}#r5-live-dock .r5-stat strong{font-size:15px}}
+ @media(prefers-reduced-motion:no-preference){#r5-live-dock{animation:r5in .35s ease-out}@keyframes r5in{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}}
+ `;
+ const style=document.createElement('style');style.textContent=css;document.head.appendChild(style);
+ const dock=document.createElement('aside');dock.id='r5-live-dock';dock.setAttribute('aria-label','Realtime system monitor');
+ dock.innerHTML=`<div class="r5-head"><span class="r5-brand">⚡ RIHAN // LIVE OPS</span><span class="r5-status"><i class="r5-dot"></i><span class="r5-state">CONNECTING</span></span></div>
+ <div class="r5-grid">
+  <div class="r5-stat"><small>Online</small><strong data-k="online">—</strong></div>
+  <div class="r5-stat"><small>Accounts</small><strong data-k="accounts">—</strong></div>
+  <div class="r5-stat"><small>Active</small><strong data-k="active">—</strong></div>
+  <div class="r5-stat"><small>Matches</small><strong data-k="matches">—</strong></div>
+  <div class="r5-stat"><small>Weekly glory</small><strong data-k="glory">—</strong></div>
+  <div class="r5-stat"><small>Uptime</small><strong data-k="uptime">—</strong></div>
+ </div>
+ <div class="r5-foot"><span class="r5-updated">Waiting for first sync…</span><span>5s refresh</span></div>
+ <div class="r5-actions"><button type="button" data-r5="details">UPGRADE LOG</button><button type="button" data-r5="refresh">SYNC NOW</button><button type="button" data-r5="hide" aria-label="Hide live monitor">HIDE</button></div>
+ <div class="r5-details"><b>V5 REALTIME UPGRADE</b><div class="r5-upgrade">• Live server metrics via existing read-only stats API<br>• Connection health + last-sync timestamp<br>• Upgrade center and version history<br>• Advanced local memory remains browser-only<br>• Existing routes, bot logic, and controls preserved</div><div style="margin-top:8px">Match execution limits remain governed by the existing app/game service configuration. This upgrade does not bypass service limits, anti-cheat, or rate controls.</div></div>`;
+ document.body.appendChild(dock);
+ const memKey='rihan_glory_v5_memory';
+ const read=()=>{try{return JSON.parse(localStorage.getItem(memKey)||'{}')}catch(_){return {}}};
+ const write=v=>{try{localStorage.setItem(memKey,JSON.stringify(v))}catch(_){}};
+ const mem=read();mem.sessions=(mem.sessions||0)+1;mem.lastSeen=new Date().toISOString();mem.pageVisits=mem.pageVisits||{};mem.pageVisits[location.pathname]=(mem.pageVisits[location.pathname]||0)+1;write(mem);
+ const fmt=n=>{n=Number(n||0);return n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':String(n)};
+ const uptime=n=>{n=Math.max(0,Number(n||0));const d=Math.floor(n/86400),h=Math.floor(n%86400/3600),m=Math.floor(n%3600/60);return d?`${d}d ${h}h`:`${h}h ${m}m`};
+ const set=(k,v)=>{const el=dock.querySelector(`[data-k="${k}"]`);if(el)el.textContent=v};
+ const state=dock.querySelector('.r5-state'),dot=dock.querySelector('.r5-dot'),updated=dock.querySelector('.r5-updated');
+ async function sync(){
+  try{
+   const res=await fetch('/api/stats',{cache:'no-store',credentials:'same-origin'});
+   if(!res.ok)throw new Error('HTTP '+res.status);
+   const d=await res.json();
+   set('online',fmt(d.total_online));set('accounts',fmt(d.total_accounts));set('active',fmt(d.total_active_matches));set('matches',fmt(d.total_matches));set('glory',fmt(d.real_weekly_glory||d.total_glory));set('uptime',uptime(d.uptime));
+   state.textContent='LIVE';dot.classList.remove('off');updated.textContent='Synced '+new Date().toLocaleTimeString();
+  }catch(e){state.textContent='OFFLINE';dot.classList.add('off');updated.textContent='API unavailable · retrying';}
+ }
+ dock.addEventListener('click',e=>{const b=e.target.closest('[data-r5]');if(!b)return;const a=b.dataset.r5;
+  if(a==='refresh')sync();
+  if(a==='details')dock.querySelector('.r5-details').classList.toggle('open');
+  if(a==='hide'){dock.style.display='none';try{sessionStorage.setItem('r5dock-hidden','1')}catch(_){}}
+ });
+ try{if(sessionStorage.getItem('r5dock-hidden')==='1')dock.style.display='none'}catch(_){}
+ sync();setInterval(()=>{if(document.visibilityState==='visible')sync()},5000);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync()});
+ // Keep only non-sensitive interface activity labels; never collect form values, IDs, or passwords.
+ document.addEventListener('click',e=>{const el=e.target.closest('button,[role="button"]');if(!el||dock.contains(el))return;const label=(el.innerText||el.getAttribute('aria-label')||'action').trim().slice(0,42);const m=read();m.recentActivity=(m.recentActivity||[]).concat({label,at:new Date().toISOString(),page:location.pathname}).slice(-30);m.lastActivityAt=new Date().toISOString();write(m)});
+})();
+</script>
+
+</body>
+</html>
